@@ -1,0 +1,35 @@
+Can you make a custom plugin for home assistant?
+Make it in this dir.
+I also want you to write a README.md and a AI-Changelog.md in this dir
+you should deploy on max-ubuntu-server to test
+Prompt me for max-ubuntu-servers creds if you don't have them
+max-ubuntu-server is accable via tailscale
+I want you to create a plugin for araknis switches
+I want this plugin to have the abitlity to 
+toggle poe ports
+toggle port
+view ports bandwidth
+view switch settings.
+view total switch bandwidth
+view switch power usage
+view switch cpu, ram and disk ussage
+reboot switch
+view switch stats
+create a dashboard for switches switch
+create a card for switchhes
+THis plugin should be able to add more than one switch
+araknis an-310-sw-8, telnet, ssh or snmp
+
+
+# Secondary
+
+
+pubish git resullts and comments  
+
+ can you figure out why those sensors / items are not working on the current ddevice
+
+can you make it so you can edit the creds of the device
+
+## 
+# agy   --dangerously-skip-permissions
+# agy --conversation=f0b7cb0d-34d5-42c5-9b65-64262ac2e693

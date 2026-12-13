@@ -1,0 +1,114 @@
+reboot_switch:
+  name: Reboot Switch
+  description: Remotely reboot an Araknis switch (requires SSH or Telnet enabled).
+  fields:
+    device_id:
+      name: Switch Device
+      description: Target Araknis switch device.
+      selector:
+        device:
+          integration: araknis_switch
+    host:
+      name: Switch Host/IP
+      description: Optional IP address or hostname of the switch.
+      selector:
+        text:
+
+cycle_poe_port:
+  name: Cycle PoE Port
+  description: Turn PoE off on a port, wait briefly, then turn PoE back on.
+  fields:
+    device_id:
+      name: Switch Device
+      selector:
+        device:
+          integration: araknis_switch
+    host:
+      name: Switch Host/IP
+      selector:
+        text:
+    port:
+      name: Port Number
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 52
+          mode: box
+    delay:
+      name: Off Delay (seconds)
+      description: Seconds to keep PoE off before restoring power.
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 60
+          mode: box
+
+set_port_state:
+  name: Set Port State
+  description: Administratively enable or disable a switch port.
+  fields:
+    device_id:
+      name: Switch Device
+      selector:
+        device:
+          integration: araknis_switch
+    host:
+      name: Switch Host/IP
+      selector:
+        text:
+    port:
+      name: Port Number
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 52
+          mode: box
+    enabled:
+      name: Enabled
+      required: true
+      selector:
+        boolean:
+
+set_poe_state:
+  name: Set PoE State
+  description: Enable or disable PoE power delivery on a switch port.
+  fields:
+    device_id:
+      name: Switch Device
+      selector:
+        device:
+          integration: araknis_switch
+    host:
+      name: Switch Host/IP
+      selector:
+        text:
+    port:
+      name: Port Number
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 52
+          mode: box
+    enabled:
+      name: PoE Enabled
+      required: true
+      selector:
+        boolean:
+
+refresh:
+  name: Refresh Switch Telemetry
+  description: Immediately poll the target Araknis switch.
+  fields:
+    device_id:
+      name: Switch Device
+      selector:
+        device:
+          integration: araknis_switch
+    host:
+      name: Switch Host/IP
+      selector:
+        text:

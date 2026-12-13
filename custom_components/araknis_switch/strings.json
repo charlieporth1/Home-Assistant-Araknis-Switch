@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Araknis Networks Switch",
+        "description": "Configure an Araknis managed switch (e.g. AN-310-SW-8). You can add multiple switches by running this setup once per switch.",
+        "data": {
+          "name": "Switch Name",
+          "host": "Host / IP Address",
+          "model": "Switch Model",
+          "protocol": "Management Protocol"
+        }
+      },
+      "snmp": {
+        "title": "SNMP Settings",
+        "description": "Enter SNMP settings configured on your Araknis switch web UI. A Write Community is required to toggle ports and PoE over SNMP.",
+        "data": {
+          "snmp_port": "SNMP UDP Port",
+          "snmp_version": "SNMP Version",
+          "snmp_read_community": "Read Community String",
+          "snmp_write_community": "Write Community String"
+        }
+      },
+      "snmp_v3": {
+        "title": "SNMPv3 Security Settings",
+        "description": "Enter SNMPv3 USM username, authentication, and privacy keys.",
+        "data": {
+          "snmp_v3_user": "SNMPv3 Username",
+          "snmp_v3_auth_protocol": "Authentication Protocol",
+          "snmp_v3_auth_key": "Authentication Passphrase",
+          "snmp_v3_priv_protocol": "Privacy Protocol",
+          "snmp_v3_priv_key": "Privacy Passphrase"
+        }
+      },
+      "cli": {
+        "title": "SSH / Telnet Credentials",
+        "description": "Enter CLI credentials used for switch reboot, resource telemetry, and CLI fallback.",
+        "data": {
+          "cli_port": "SSH / Telnet Port",
+          "cli_username": "Username",
+          "cli_password": "Password",
+          "cli_enable_password": "Enable Password (Optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the Araknis switch. Verify IP, port, protocol, and firewall.",
+      "invalid_auth": "Authentication failed. Check community strings or CLI username/password.",
+      "unknown": "Unexpected error while validating switch connection."
+    },
+    "abort": {
+      "already_configured": "This Araknis switch is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Araknis Switch Options",
+        "description": "Adjust polling interval, PoE cycle delay, and optional port count override (0 = auto-detect).",
+        "data": {
+          "poll_interval": "Poll Interval (seconds)",
+          "poe_cycle_delay": "PoE Power Cycle Delay (seconds)",
+          "port_count": "Port Count Override (0 = Auto)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "protocol": {
+      "options": {
+        "snmp_ssh": "SNMP + SSH (Recommended — Full Telemetry + Reboot)",
+        "snmp": "SNMP Only (v1 / v2c / v3)",
+        "snmp_telnet": "SNMP + Telnet (Full Telemetry + Reboot)",
+        "ssh": "SSH CLI Only",
+        "telnet": "Telnet CLI Only"
+      }
+    }
+  }
+}

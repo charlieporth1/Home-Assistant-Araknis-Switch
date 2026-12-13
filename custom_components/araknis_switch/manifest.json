@@ -1,0 +1,14 @@
+{
+  "domain": "araknis_switch",
+  "name": "Araknis Networks Switch",
+  "codeowners": ["@charlieporth1"],
+  "config_flow": true,
+  "documentation": "https://github.com/charlieporth1/ha-araknis-switch",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/charlieporth1/ha-araknis-switch/issues",
+  "requirements": [
+    "pysnmp>=7.1.0",
+    "asyncssh>=2.14.0"
+  ],
+  "version": "1.0.0"
+}

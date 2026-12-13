@@ -1,0 +1,19 @@
+title: Araknis Switches
+views:
+  - title: Fleet Overview
+    path: overview
+    icon: mdi:switch
+    type: panel
+    cards:
+      - type: custom:araknis-switches-fleet-card
+        title: Araknis Network Switches
+
+  - title: Single Switch Detail
+    path: switch-detail
+    icon: mdi:lan
+    cards:
+      - type: custom:araknis-switch-card
+        # Leave entity blank to auto-select the first configured switch,
+        # or set to e.g. sensor.araknis_an_310_sw_8_switch_settings
+        entity: ""
+        show_header: true
