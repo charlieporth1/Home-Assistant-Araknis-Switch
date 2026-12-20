@@ -39,9 +39,12 @@ from ..const import (
     OID_DOT1D_STP_PROTOCOL_SPEC,
     OID_DOT1Q_PVID,
     OID_DOT1Q_VLAN_STATIC_NAME,
+    OID_ENT_PHY_MODEL_NAME,
     OID_ENT_PHY_SENSOR_PRECISION,
     OID_ENT_PHY_SENSOR_TYPE,
     OID_ENT_PHY_SENSOR_VALUE,
+    OID_ENT_PHY_SERIAL_NUM,
+    OID_ENT_PHY_SW_REV,
     OID_HR_PROCESSOR_LOAD,
     OID_HR_STORAGE_ALLOC_UNITS,
     OID_HR_STORAGE_DESCR,
@@ -66,6 +69,7 @@ from ..const import (
     OID_IF_OUT_UCAST_PKTS,
     OID_IF_SPEED,
     OID_IF_TYPE,
+    OID_LLDP_MSG_TX_INTERVAL,
     OID_PETH_MAIN_PSE_CONSUMPTION_POWER,
     OID_PETH_MAIN_PSE_OPER_STATUS,
     OID_PETH_MAIN_PSE_POWER,
@@ -341,6 +345,9 @@ class SnmpSwitchClient(BaseSwitchClient):
         uptime_ticks = _safe_int(sys_vals.get(OID_SYS_UPTIME)) or 0
         stats = SwitchSystemStats(uptime_seconds=int(uptime_ticks / 100))
 
+        # Fetch ENTITY-MIB metadata (firmware, serial, model) & LLDP status
+        await self._fetch_entity_and_lldp(settings)
+
         # Walk interfaces
         ports = await self._fetch_ports()
 
@@ -430,6 +437,9 @@ class SnmpSwitchClient(BaseSwitchClient):
             key = str(if_idx)
             raw_name = str(if_name.get(key) or if_descr.get(key) or f"Port {port_num}")
             is_sfp = "sfp" in raw_name.lower() or "fiber" in raw_name.lower()
+            alias = str(if_alias.get(key, "")).strip()
+            if not alias and " - " in raw_name:
+                alias = raw_name.split(" - ", 1)[1].strip()
 
             high_spd = _safe_int(if_high_speed.get(key))
             low_spd = _safe_int(if_speed.get(key))
@@ -454,7 +464,7 @@ class SnmpSwitchClient(BaseSwitchClient):
                 port_id=port_num,
                 if_index=if_idx,
                 name=raw_name,
-                alias=str(if_alias.get(key, "")).strip(),
+                alias=alias,
                 is_sfp=is_sfp,
                 admin_up=(admin_val == 1) if admin_val is not None else True,
                 oper_up=(oper_val == 1) if oper_val is not None else False,
@@ -483,11 +493,16 @@ class SnmpSwitchClient(BaseSwitchClient):
         main_status = await self._snmp_walk(OID_PETH_MAIN_PSE_OPER_STATUS)
         main_consumed = await self._snmp_walk(OID_PETH_MAIN_PSE_CONSUMPTION_POWER)
 
+        poe_admin = await self._snmp_walk(OID_PETH_PSE_PORT_ADMIN_ENABLE)
+        poe_detect = await self._snmp_walk(OID_PETH_PSE_PORT_DETECTION_STATUS)
+        poe_prio = await self._snmp_walk(OID_PETH_PSE_PORT_POWER_PRIORITY)
+        poe_class = await self._snmp_walk(OID_PETH_PSE_PORT_POWER_CLASS)
+
         if main_power:
             first_val = next(iter(main_power.values()))
             stats.poe_budget_w = float(_safe_int(first_val) or 0)
             settings.poe_budget_w = stats.poe_budget_w
-        elif settings.model in KNOWN_MODELS:
+        elif poe_admin and settings.model in KNOWN_MODELS:
             stats.poe_budget_w = float(KNOWN_MODELS[settings.model]["poe_budget_w"])
             settings.poe_budget_w = stats.poe_budget_w
 
@@ -498,11 +513,6 @@ class SnmpSwitchClient(BaseSwitchClient):
         if main_status:
             code = _safe_int(next(iter(main_status.values()))) or 0
             stats.poe_oper_status = {1: "on", 2: "off", 3: "faulty"}.get(code, "unknown")
-
-        poe_admin = await self._snmp_walk(OID_PETH_PSE_PORT_ADMIN_ENABLE)
-        poe_detect = await self._snmp_walk(OID_PETH_PSE_PORT_DETECTION_STATUS)
-        poe_prio = await self._snmp_walk(OID_PETH_PSE_PORT_POWER_PRIORITY)
-        poe_class = await self._snmp_walk(OID_PETH_PSE_PORT_POWER_CLASS)
 
         self._port_poe_map.clear()
         delivering_ports: list[PortData] = []
@@ -633,6 +643,36 @@ class SnmpSwitchClient(BaseSwitchClient):
                 first_pct = _safe_int(next(iter(dsk.values())))
                 if first_pct is not None:
                     stats.disk_percent = float(first_pct)
+
+    async def _fetch_entity_and_lldp(self, settings: SwitchSettings) -> None:
+        """Fetch firmware, serial number, model from ENTITY-MIB and LLDP status."""
+        sw_revs = await self._snmp_walk(OID_ENT_PHY_SW_REV)
+        for val in sw_revs.values():
+            s = str(val).strip()
+            if s:
+                settings.firmware_version = s
+                break
+
+        serials = await self._snmp_walk(OID_ENT_PHY_SERIAL_NUM)
+        for val in serials.values():
+            s = str(val).strip()
+            if s:
+                settings.serial_number = s
+                break
+
+        models = await self._snmp_walk(OID_ENT_PHY_MODEL_NAME)
+        for val in models.values():
+            s = str(val).strip()
+            if s:
+                settings.model = s
+                break
+
+        try:
+            lldp = await self._snmp_get(OID_LLDP_MSG_TX_INTERVAL)
+            if OID_LLDP_MSG_TX_INTERVAL in lldp:
+                settings.lldp_enabled = True
+        except AraknisClientError:
+            pass
 
     async def _fetch_temperature(self, stats: SwitchSystemStats) -> None:
         """Fetch switch temperature from ENTITY-SENSOR-MIB if exposed."""

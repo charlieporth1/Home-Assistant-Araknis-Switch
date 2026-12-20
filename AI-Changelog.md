@@ -44,3 +44,13 @@ All notable changes and engineering decisions for `ha-araknis-switch` are docume
 ### Deployed & Verified
 - Deployed `custom_components/araknis_switch` and `dashboards/araknis_switches_dashboard.yaml` to `max-ubuntu-server` (`Home Assistant 2026.12.0`, `Python 3.14.10`, `pysnmp 7.1.27`, `asyncssh 2.24.1`).
 - Validated JSON manifests/translations, JS card syntax (`node --check`), full HA module imports, all 5 protocol client factories, in-container async mock switch E2E test, and clean Home Assistant container restart.
+
+## [1.0.1] - 2026-12-19
+
+### Improved (Live `AN-310-SW-8` Hardware Testing at `192.168.12.227` / `an-310-sw-8.lan`)
+- Added `ENTITY-MIB` (`1.3.6.1.2.1.47.1.1.1.1.{10,11,13}`) support to `SnmpSwitchClient` — now automatically reads exact firmware version (`v1.3.10`) and serial number (`ST201300200T842B`) over SNMP.
+- Added `LLDP-MIB` (`1.0.8802.1.1.2.1.1.1.0`) detection for `lldp_enabled`.
+- Added automatic port alias extraction from Araknis `ifDescr` format (`Port N - <label>` / `SFP N - <label>`) when `ifAlias` is empty.
+- Fixed PoE budget fallback so non-PoE `AN-310-SW-8` switches report `0.0 W` budget instead of applying a PoE model default.
+- Re-deployed to `max-ubuntu-server` and verified live against `192.168.12.227` (10 ports, 5 VLANs, live Rx/Tx bandwidth, STP, LLDP, firmware, serial, MAC).
+- Added Home Assistant local brand icons & logos in `custom_components/araknis_switch/brand/` (`icon.png`, `icon@2x.png`, `dark_icon.png`, `dark_icon@2x.png`, `logo.png`, `logo@2x.png`, `dark_logo.png`, `dark_logo@2x.png`, plus SVG sources).

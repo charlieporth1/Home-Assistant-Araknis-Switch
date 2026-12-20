@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 320" width="1024" height="320">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0088E0"/>
+      <stop offset="100%" stop-color="#005799"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="32" width="256" height="256" rx="56" fill="url(#lbg)"/>
+  <rect x="46" y="106" width="212" height="108" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="66" cy="124" r="4" fill="#22C55E"/>
+  <circle cx="80" cy="124" r="4" fill="#38BDF8"/>
+  <circle cx="94" cy="124" r="4" fill="#FACC15"/>
+  <g fill="#020617" stroke="#64748B" stroke-width="2">
+    <rect x="60" y="140" width="24" height="22" rx="3"/>
+    <rect x="92" y="140" width="24" height="22" rx="3"/>
+    <rect x="124" y="140" width="24" height="22" rx="3"/>
+    <rect x="156" y="140" width="24" height="22" rx="3"/>
+    <rect x="60" y="172" width="24" height="22" rx="3"/>
+    <rect x="92" y="172" width="24" height="22" rx="3"/>
+    <rect x="124" y="172" width="24" height="22" rx="3"/>
+    <rect x="156" y="172" width="24" height="22" rx="3"/>
+  </g>
+  <g fill="#0B1220" stroke="#38BDF8" stroke-width="2">
+    <rect x="194" y="140" width="48" height="22" rx="3"/>
+    <rect x="194" y="172" width="48" height="22" rx="3"/>
+  </g>
+  <text x="312" y="162" font-family="Helvetica, Arial, sans-serif" font-size="88" font-weight="800" fill="#0F172A" letter-spacing="3">ARAKNIS</text>
+  <text x="316" y="218" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="600" fill="#0077C8" letter-spacing="5">NETWORKS SWITCH</text>
+</svg>

@@ -19,6 +19,7 @@ create a dashboard for switches switch
 create a card for switchhes
 THis plugin should be able to add more than one switch
 araknis an-310-sw-8, telnet, ssh or snmp
+switch is at an-310-sw-8.lan
 
 
 # Secondary
@@ -26,9 +27,15 @@ araknis an-310-sw-8, telnet, ssh or snmp
 
 pubish git resullts and comments  
 
- can you figure out why those sensors / items are not working on the current ddevice
+can you figure out why those sensors / items are not working on the current ddevice
 
 can you make it so you can edit the creds of the device
+
+give this plugin an icon  
+
+publish this plugin to hacs or marketplace 
+
+switch is at an-310-sw-8.lan, test with that
 
 ## 
 # agy   --dangerously-skip-permissions
